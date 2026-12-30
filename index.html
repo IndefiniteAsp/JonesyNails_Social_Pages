@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jonesy Nails · @jonesynails</title>
-  <meta name="description" content="Manicura, acrílico, gel y nail art personalizado por Jonesy Nails (@jonesynails). Agenda tu cita aquí." />
+  <title>JonesyNails</title>
+  <meta name="description" content="JonesyNails (@jonesynails) — Nail Artist en Believe Beauty Salón, Coto Laurel, Ponce. Agenda tu cita en Booksy." />
 
   <!-- Favicon usando directamente tu logo en GitHub Pages -->
   <link rel="icon" type="image/png" href="./JonesyNails_Logo.png" />
 
-  <!-- Tipografía Google Fonts: Inter -->
+  <!-- Tipografía Google Fonts: Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +21,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
           },
           colors: {
             nightStart: '#0E0A1F',
@@ -39,9 +39,9 @@
   <style>
     /* Fondo nocturno con degradado suave */
     body {
-      background: linear-gradient(160deg, #0E0A1F 0%, #160F33 50%, #1C1340 100%);
+      background: linear-gradient(160deg, #0E0A1F 0%, #150E31 50%, #1C1340 100%);
       background-attachment: fixed;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Outfit', system-ui, sans-serif;
       color: #FFFFFF;
       min-height: 100vh;
       overflow-x: hidden;
@@ -54,7 +54,7 @@
         transform: scale(0.85) rotate(0deg);
       }
       50% {
-        opacity: 0.9;
+        opacity: 0.95;
         transform: scale(1.15) rotate(12deg);
       }
     }
@@ -70,7 +70,7 @@
       height: 140px;
       border: 3.5px solid #FF9500;
       box-shadow:
-        0 0 28px rgba(138, 43, 226, 0.55),
+        0 0 28px rgba(138, 43, 226, 0.58),
         0 0 18px rgba(78, 84, 232, 0.45);
       background: linear-gradient(135deg, #4E54E8 0%, #8A2BE2 100%);
     }
@@ -85,13 +85,13 @@
       display: block;
     }
 
-    /* Botón CTA principal con degradado morado-azul y borde naranja dorado */
+    /* Botón CTA principal (Booksy) con degradado morado-índigo y borde naranja dorado */
     .cta-btn {
       background: linear-gradient(135deg, #8A2BE2 0%, #4E54E8 100%);
       border: 2px solid #FF9500;
       box-shadow:
-        0 10px 24px -6px rgba(138, 43, 226, 0.55),
-        0 0 14px rgba(255, 149, 0, 0.25);
+        0 10px 26px -6px rgba(138, 43, 226, 0.55),
+        0 0 16px rgba(255, 149, 0, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
@@ -99,20 +99,20 @@
       transform: translateY(-2px);
       filter: brightness(1.06);
       box-shadow:
-        0 14px 28px -6px rgba(138, 43, 226, 0.68),
-        0 0 20px rgba(255, 149, 0, 0.4);
+        0 14px 30px -6px rgba(138, 43, 226, 0.7),
+        0 0 22px rgba(255, 214, 10, 0.38);
     }
 
     .cta-btn:active {
       transform: scale(0.98);
     }
 
-    /* Tarjetas de enlaces con contraste elevado y efecto hover suave */
+    /* Tarjetas de enlaces con glassmorphism oscuro y microinteracciones */
     .link-card {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(138, 43, 226, 0.32);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -127,10 +127,12 @@
       transform: scale(0.985);
     }
 
-    /* Botones de redes sociales */
+    /* Botones circulares de redes sociales */
     .social-btn {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(78, 84, 232, 0.35);
+      border: 1px solid rgba(78, 84, 232, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -138,7 +140,16 @@
       transform: translateY(-2px);
       border-color: #FFD60A;
       color: #FFD60A;
-      background: rgba(138, 43, 226, 0.2);
+      background: rgba(138, 43, 226, 0.24);
+    }
+
+    .social-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Toast de confirmación al compartir */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
   </style>
 </head>
@@ -146,35 +157,49 @@
 
   <!-- Destellos de estrellas amarillas animadas sutilmente en el fondo -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <!-- Resplandores ambientales suaves -->
     <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-vibrantPurple/20 blur-3xl"></div>
     <div class="absolute bottom-0 -right-24 w-80 h-80 rounded-full bg-indigoAccent/20 blur-3xl"></div>
 
     <!-- Estrellas de 4 puntas (#FFD60A) -->
-    <svg class="sparkle absolute top-[9%] left-[12%] w-4 h-4 text-starYellow" style="--duration: 4.2s; --delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="sparkle absolute top-[9%] left-[11%] w-4 h-4 text-starYellow" style="--duration: 4.2s; --delay: 0s;" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
     </svg>
     <svg class="sparkle absolute top-[18%] right-[11%] w-5 h-5 text-starYellow" style="--duration: 5.1s; --delay: 1.2s;" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
     </svg>
-    <svg class="sparkle absolute top-[46%] left-[7%] w-3.5 h-3.5 text-starYellow" style="--duration: 3.8s; --delay: 0.6s;" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="sparkle absolute top-[47%] left-[7%] w-3.5 h-3.5 text-starYellow" style="--duration: 3.8s; --delay: 0.6s;" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
     </svg>
-    <svg class="sparkle absolute top-[68%] right-[9%] w-4 h-4 text-starYellow" style="--duration: 4.6s; --delay: 2s;" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="sparkle absolute top-[69%] right-[8%] w-4 h-4 text-starYellow" style="--duration: 4.6s; --delay: 2s;" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
     </svg>
-    <svg class="sparkle absolute bottom-[12%] left-[16%] w-3 h-3 text-starYellow" style="--duration: 5.4s; --delay: 1.5s;" viewBox="0 0 24 24" fill="currentColor">
+    <svg class="sparkle absolute bottom-[12%] left-[15%] w-3 h-3 text-starYellow" style="--duration: 5.4s; --delay: 1.5s;" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
     </svg>
   </div>
 
-  <!-- Contenedor principal centrado (Mobile-first, max-width: 460px) -->
-  <div class="relative z-10 min-h-screen w-full max-w-[460px] mx-auto px-5 py-10 flex flex-col justify-between">
+  <!-- Contenedor principal centrado (Mobile-first, max-width: 480px) -->
+  <div class="relative z-10 min-h-screen w-full max-w-[480px] mx-auto px-5 py-8 flex flex-col justify-between">
+
+    <!-- Botón discreto de Compartir en la esquina superior derecha -->
+    <div class="w-full flex justify-end mb-2">
+      <button
+        id="share-btn"
+        type="button"
+        aria-label="Compartir página de JonesyNails"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-goldenOrange/60 text-xs font-medium text-indigo-100/90 hover:text-white transition-all active:scale-95"
+      >
+        <svg class="w-3.5 h-3.5 text-starYellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span>Compartir</span>
+      </button>
+    </div>
 
     <main class="w-full flex flex-col items-center">
 
       <!-- =========================================================
-           ENCABEZADO: LOGO, NOMBRE, HANDLE Y DISPONIBILIDAD
+           ENCABEZADO: LOGO, NOMBRE, HANDLE Y BIO
            Sube 'JonesyNails_Logo.png' junto a este index.html
            en la raíz de tu repositorio de GitHub.
            ========================================================= -->
@@ -184,142 +209,157 @@
           <img
             id="brand-logo"
             src="./JonesyNails_Logo.png"
-            alt="Logo de Jonesy Nails"
+            alt="Logo de JonesyNails"
             class="avatar-img"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden'); document.getElementById('logo-fallback').classList.add('flex');"
           />
-          <!-- Fallback elegante si la imagen no carga (oculto por defecto) -->
+          <!-- Respaldo limpio con degradado morado-azul y estrella amarilla (#FFD60A) -->
           <div
             id="logo-fallback"
             class="hidden w-full h-full items-center justify-center"
             aria-hidden="true"
           >
-            <svg class="w-12 h-12 text-starYellow drop-shadow-[0_0_12px_rgba(255,214,10,0.65)]" viewBox="0 0 24 24" fill="currentColor">
+            <svg class="w-12 h-12 text-starYellow drop-shadow-[0_0_12px_rgba(255,214,10,0.7)]" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
             </svg>
           </div>
         </div>
 
-        <!-- Título y handle -->
+        <!-- Título principal (todo junto) y handle -->
         <h1 class="text-3xl font-extrabold tracking-tight text-white">
-          Jonesy Nails
+          JonesyNails
         </h1>
-        <p class="text-sm font-semibold text-starYellow tracking-wide mt-0.5 mb-3">
+        <p class="text-sm font-semibold text-starYellow tracking-wide mt-0.5 mb-2.5">
           @jonesynails
         </p>
 
-        <!-- Etiqueta de disponibilidad -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-goldenOrange/40 text-xs font-semibold text-white mb-3.5 shadow-sm">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-          </span>
-          <span>Agenda abierta ✨</span>
-        </div>
-
-        <!-- Breve descripción de servicios -->
+        <!-- Bio / Ubicación -->
         <p class="text-sm text-indigo-100/85 leading-relaxed max-w-xs">
-          Especialistas en uñas acrílicas, gel, manicura rusa y nail art personalizado hecho con detalle.
+          Nail Artist • Believe Beauty Salón, Coto Laurel, Ponce
         </p>
       </header>
 
       <!-- =========================================================
-           BOTÓN PRINCIPAL DESTACADO (CTA) - WHATSAPP
+           BOTÓN PRINCIPAL DESTACADO (CTA) - BOOKSY
            ========================================================= -->
-      <!-- EDITAR AQUÍ: Reemplaza el número de WhatsApp (incluye código de país sin '+' ni espacios) -->
       <a
-        href="https://wa.me/10000000000?text=Hola%20Jonesy%20Nails%2C%20quiero%20agendar%20una%20cita%20%E2%9C%A8"
+        href="https://booksy.com/en-us/432840_believe-beauty-salon_hair-salon_107079_coto-laurel/staffer/1764620#ba_s=s_2"
         target="_blank"
         rel="noopener noreferrer"
-        class="cta-btn w-full flex items-center justify-center gap-3 px-6 py-4 rounded-2xl text-white font-bold text-base mb-5"
+        class="cta-btn w-full flex items-center justify-between px-5 py-4 rounded-2xl text-white mb-5"
       >
-        <svg class="w-5 h-5 shrink-0 text-starYellow" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.336 5.012L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016S17.554 2 12.031 2zm5.834 14.15c-.246.691-1.434 1.322-1.977 1.404-.504.076-1.158.108-1.871-.119-.434-.137-.99-.322-1.703-.629-2.996-1.293-4.953-4.324-5.103-4.525-.148-.2-1.219-1.621-1.219-3.092 0-1.471.77-2.193 1.043-2.492.273-.299.598-.373.797-.373.199 0 .398.002.572.01.184.008.43-.07.674.514.248.598.846 2.068.92 2.217.074.15.125.324.025.523-.1.199-.15.324-.299.498-.15.174-.314.389-.449.523-.15.148-.305.311-.131.609.174.299.775 1.279 1.664 2.072 1.145 1.021 2.109 1.338 2.408 1.488.299.15.473.125.648-.074.174-.199.748-.873.947-1.172.199-.299.398-.248.672-.148.273.1 1.744.822 2.043.971.299.15.498.225.572.349.074.125.074.723-.172 1.414z"/>
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-starYellow/40 text-starYellow flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="text-left min-w-0">
+            <span class="block font-bold text-base leading-tight text-white">
+              Agenda tu cita en Booksy
+            </span>
+            <span class="block text-xs font-medium text-indigo-100/90 mt-0.5">
+              Reserva tu espacio en línea
+            </span>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-starYellow shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
-        <span>Agendar cita por WhatsApp</span>
       </a>
 
       <!-- =========================================================
            LISTA DE ENLACES PRINCIPALES
            ========================================================= -->
-      <nav class="w-full flex flex-col gap-3.5 mb-8" aria-label="Enlaces de Jonesy Nails">
+      <nav class="w-full flex flex-col gap-3.5 mb-8" aria-label="Enlaces de JonesyNails">
 
-        <!-- EDITAR AQUÍ: Enlace 1 - Catálogo y diseños -->
+        <!-- 1. Ubicación • Believe Beauty Salón -->
         <a
-          href="https://instagram.com/jonesynails"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-vibrantPurple/25 border border-vibrantPurple/40 text-starYellow flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <span class="font-semibold text-[15px] truncate">Catálogo y diseños</span>
-          </div>
-          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-
-        <!-- EDITAR AQUÍ: Enlace 2 - Lista de precios y promociones -->
-        <a
-          href="#precios"
+          href="https://www.google.com/maps/dir//Believe+Beauty+Sal%C3%B3n,+PR-511+km+0.9,+Coto+Laurel,+Ponce+00780/@18.0941313,-66.5557007,11.75z/data=!4m8!4m7!1m0!1m5!1m1!1s0x8c1cd5a5cdac9fcf:0xf3a845f2fbaeebca!2m2!1d-66.5516279!2d18.0552626?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
           target="_blank"
           rel="noopener noreferrer"
           class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
         >
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-goldenOrange/20 border border-goldenOrange/40 text-goldenOrange flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-              </svg>
-            </div>
-            <span class="font-semibold text-[15px] truncate">Lista de precios y promociones</span>
-          </div>
-          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-
-        <!-- EDITAR AQUÍ: Enlace 3 - Políticas de citas -->
-        <a
-          href="#politicas"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-indigoAccent/25 border border-indigoAccent/45 text-starYellow flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <span class="font-semibold text-[15px] truncate">Políticas de citas</span>
-          </div>
-          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-
-        <!-- EDITAR AQUÍ: Enlace 4 - Ubicación (Google Maps) -->
-        <a
-          href="https://maps.google.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
-        >
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-goldenOrange/20 border border-goldenOrange/40 text-goldenOrange flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
-            <span class="font-semibold text-[15px] truncate">Ubicación (Google Maps)</span>
+            <div class="min-w-0 text-left">
+              <span class="block font-semibold text-[15px] leading-snug truncate">
+                Ubicación • Believe Beauty Salón
+              </span>
+              <span class="block text-xs text-indigo-200/75 truncate mt-0.5">
+                PR-511 km 0.9, Coto Laurel, Ponce
+              </span>
+            </div>
           </div>
-          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <!-- 2. Llamar a Believe Beauty Salon -->
+        <a
+          href="tel:+17874328221"
+          class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-vibrantPurple/25 border border-vibrantPurple/45 text-starYellow flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div class="min-w-0 text-left">
+              <span class="block font-semibold text-[15px] leading-snug truncate">
+                Llamar a Believe Beauty Salon
+              </span>
+              <span class="block text-xs text-indigo-200/75 truncate mt-0.5">
+                (787) 432-8221
+              </span>
+            </div>
+          </div>
+          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <!-- 3. Catálogo y Precios -->
+        <!-- EDITAR AQUÍ: Pon el enlace a tu catálogo -->
+        <a
+          href="#"
+          class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-indigoAccent/25 border border-indigoAccent/45 text-starYellow flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-[15px] truncate">Catálogo y Precios</span>
+          </div>
+          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <!-- 4. Políticas de Citas -->
+        <!-- EDITAR AQUÍ: Pon el enlace a tus políticas -->
+        <a
+          href="#"
+          class="link-card group w-full flex items-center justify-between p-4 rounded-2xl text-white"
+        >
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-goldenOrange/20 border border-goldenOrange/40 text-goldenOrange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="font-semibold text-[15px] truncate">Políticas de Citas</span>
+          </div>
+          <svg class="w-4 h-4 text-indigo-200/70 group-hover:text-starYellow transition-transform duration-200 group-hover:translate-x-1 shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </a>
@@ -327,61 +367,48 @@
       </nav>
 
       <!-- =========================================================
-           BARRA DE REDES SOCIALES
+           BARRA DE REDES SOCIALES (Instagram, TikTok, WhatsApp)
            ========================================================= -->
-      <div class="flex items-center justify-center gap-3.5 mb-8" aria-label="Redes sociales">
+      <div class="flex items-center justify-center gap-4 mb-8" aria-label="Redes sociales de JonesyNails">
 
-        <!-- EDITAR AQUÍ: Instagram -->
+        <!-- EDITAR AQUÍ: Tu enlace de Instagram -->
         <a
           href="https://instagram.com/jonesynails"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Instagram de Jonesy Nails"
-          class="social-btn w-12 h-12 rounded-2xl flex items-center justify-center text-white"
+          aria-label="Instagram de JonesyNails"
+          class="social-btn w-12 h-12 rounded-full flex items-center justify-center text-white"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
           </svg>
         </a>
 
-        <!-- EDITAR AQUÍ: TikTok -->
+        <!-- EDITAR AQUÍ: Tu enlace de TikTok -->
         <a
           href="https://tiktok.com/@jonesynails"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="TikTok de Jonesy Nails"
-          class="social-btn w-12 h-12 rounded-2xl flex items-center justify-center text-white"
+          aria-label="TikTok de JonesyNails"
+          class="social-btn w-12 h-12 rounded-full flex items-center justify-center text-white"
         >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
           </svg>
         </a>
 
-        <!-- EDITAR AQUÍ: Facebook -->
+        <!-- EDITAR AQUÍ: Tu enlace de WhatsApp -->
         <a
-          href="https://facebook.com/jonesynails"
+          href="https://wa.me/17874328221"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Facebook de Jonesy Nails"
-          class="social-btn w-12 h-12 rounded-2xl flex items-center justify-center text-white"
+          aria-label="WhatsApp de JonesyNails"
+          class="social-btn w-12 h-12 rounded-full flex items-center justify-center text-white"
         >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
-          </svg>
-        </a>
-
-        <!-- EDITAR AQUÍ: WhatsApp -->
-        <a
-          href="https://wa.me/10000000000"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp de Jonesy Nails"
-          class="social-btn w-12 h-12 rounded-2xl flex items-center justify-center text-white"
-        >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.336 5.012L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016S17.554 2 12.031 2zm5.834 14.15c-.246.691-1.434 1.322-1.977 1.404-.504.076-1.158.108-1.871-.119-.434-.137-.99-.322-1.703-.629-2.996-1.293-4.953-4.324-5.103-4.525-.148-.2-1.219-1.621-1.219-3.092 0-1.471.77-2.193 1.043-2.492.273-.299.598-.373.797-.373.199 0 .398.002.572.01.184.008.43-.07.674.514.248.598.846 2.068.92 2.217.074.15.125.324.025.523-.1.199-.15.324-.299.498-.15.174-.314.389-.449.523-.15.148-.305.311-.131.609.174.299.775 1.279 1.664 2.072 1.145 1.021 2.109 1.338 2.408 1.488.299.15.473.125.648-.074.174-.199.748-.873.947-1.172.199-.299.398-.248.672-.148.273.1 1.744.822 2.043.971.299.15.498.225.572.349.074.125.074.723-.172 1.414z"/>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.336 5.012L2 22l5.105-1.338a9.97 9.97 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016S17.554 2 12.031 2zm5.834 14.15c-.246.691-1.434 1.322-1.977 1.404-.504.076-1.158.108-1.871-.119-.434-.137-.99-.322-1.703-.629-2.996-1.293-4.953-4.324-5.103-4.525-.148-.2-1.219-1.621-1.219-3.092 0-1.471.77-2.193 1.043-2.492.273-.299.598-.373.797-.373.199 0 .398.002.572.01.184.008.43-.07.674.514.248.598.846 2.068.92 2.217.074.15.125.324.025.523-.1.199-.15.324-.299.498-.15.174-.314.389-.449.523-.15.148-.305.311-.131.609.174.299.775 1.279 1.664 2.072 1.145 1.021 2.109 1.338 2.408 1.488.299.15.473.125.648-.074.174-.199.748-.873.947-1.172.199-.299.398-.248.672-.148.273.1 1.744.822 2.043.971.299.15.498.225.572.349.074.125.074.723-.172 1.414z" />
           </svg>
         </a>
 
@@ -389,33 +416,80 @@
 
     </main>
 
-    <!-- Footer sencillo -->
+    <!-- Footer limpio -->
     <footer class="w-full text-center pt-2">
       <p class="text-xs text-indigo-200/60 font-medium">
-        © Jonesy Nails
+        © JonesyNails
       </p>
     </footer>
 
   </div>
 
-  <!-- Fallback limpio si la imagen del logo no se encuentra en vista previa local -->
+  <!-- Toast elegante de confirmación -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-3 opacity-0 pointer-events-none z-50 px-4 py-2.5 rounded-full bg-[#1C1340]/95 border border-goldenOrange/60 text-white text-xs font-semibold shadow-xl flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-starYellow shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-text">Enlace copiado al portapapeles</span>
+  </div>
+
+  <!-- Script para el botón de Compartir (Web Share API + copia al portapapeles) -->
   <script>
     (function () {
-      const logoImg = document.getElementById('brand-logo');
-      const fallback = document.getElementById('logo-fallback');
-      if (!logoImg || !fallback) return;
+      const shareBtn = document.getElementById('share-btn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer = null;
 
-      function showFallback() {
-        logoImg.classList.add('hidden');
-        fallback.classList.remove('hidden');
-        fallback.classList.add('flex');
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
       }
 
-      logoImg.addEventListener('error', showFallback);
+      function copyFallback(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Enlace copiado al portapapeles');
+        } catch (err) {
+          showToast('No se pudo copiar el enlace');
+        }
+      }
 
-      // Verifica si ya falló antes de ejecutarse el script
-      if (logoImg.complete && logoImg.naturalWidth === 0) {
-        showFallback();
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          const shareUrl = window.location.href;
+          if (navigator.share) {
+            navigator.share({
+              title: 'JonesyNails',
+              text: 'Agenda tu cita con JonesyNails en Believe Beauty Salón ✨',
+              url: shareUrl,
+            }).catch(function () {
+              // Usuario canceló el menú nativo de compartir
+            });
+          } else {
+            copyFallback(shareUrl);
+          }
+        });
       }
     })();
   </script>
